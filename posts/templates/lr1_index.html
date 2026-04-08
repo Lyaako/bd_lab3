@@ -1,0 +1,23 @@
+<!--Страница ЛР1.
+Содержит ссылки на запросы Задания 5 (просмотр таблиц) и Задания 6 (структура таблиц).-->
+{% extends "base.html" %}
+{% block title %}ЛР 1{% endblock %}
+{% block content %}
+
+<h1>ЛР 1</h1>
+<p class="page-subtitle">Создание базы данных и таблиц — просмотр результатов</p>
+
+<h2>Задание 5 — Вставка данных (просмотр результатов)</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr1_all_students&title=SELECT * FROM students">Все студенты</a></li>
+  <li><a href="/query/?id=lr1_all_courses&title=SELECT * FROM courses">Все курсы</a></li>
+  <li><a href="/query/?id=lr1_all_enrollments&title=SELECT * FROM student_courses">Все записи на курсы (student_courses)</a></li>
+</ul>
+
+<h2>Задание 6 — Проверка структуры таблиц</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr1_students_structure&title=Структура таблицы students">Структура таблицы students</a></li>
+  <li><a href="/query/?id=lr1_courses_structure&title=Структура таблицы courses">Структура таблицы courses</a></li>
+</ul>
+
+{% endblock %}

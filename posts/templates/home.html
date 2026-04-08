@@ -1,0 +1,39 @@
+<!--Главная страница. У меня здесь шесть карточек-ссылок для перехода по разделам проекта.-->
+{% extends "base.html" %}
+{% block title %}Главная — Университет{% endblock %}
+{% block content %}
+<h1>Базы данных</h1>
+<p class="page-subtitle">Лабораторные работы — PostgreSQL, Django</p>
+<div class="cards">
+  <a href="/courses/" class="card">
+    <div class="card-icon">📚</div>
+    <h3>Курсы</h3>
+    <p>Список всех курсов с описанием и количеством зачётных единиц</p>
+  </a>
+  <a href="/students/" class="card">
+    <div class="card-icon">👤</div>
+    <h3>Студенты</h3>
+    <p>Список студентов с контактными данными и датами зачисления</p>
+  </a>
+  <a href="/enrollments/" class="card">
+    <div class="card-icon">📋</div>
+    <h3>Электронный журнал</h3>
+    <p>Оценки студентов по каждому курсу</p>
+  </a>
+  <a href="/lr1/" class="card">
+    <div class="card-icon">🔍</div>
+    <h3>ЛР 1</h3>
+    <p>Основные запросы к таблицам базы данных</p>
+  </a>
+  <a href="/lr2/" class="card">
+    <div class="card-icon">⚙️</div>
+    <h3>ЛР 2</h3>
+    <p>SELECT, WHERE, JOIN, агрегаты, подзапросы, представления</p>
+  </a>
+  <a href="/olap/" class="card">
+    <div class="card-icon">📊</div>
+    <h3>OLAP-куб</h3>
+    <p>Куб «Успеваемость»: Roll-up, срезы по курсу, студенту и году</p>
+  </a>
+</div>
+{% endblock %}

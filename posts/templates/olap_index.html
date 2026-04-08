@@ -1,0 +1,60 @@
+<!--Страница OLAP-куба. 
+Содержит форму выбора вида отчёта с выпадающим списком, и блоки выбора курса/студента,
+которые показываются только при выборе среза. JavaScript управляет видимостью этих блоков.-->
+
+{% extends "base.html" %}
+{% block title %}OLAP-куб{% endblock %}
+{% block content %}
+
+<h1>OLAP-куб «Успеваемость»</h1>
+<p class="page-subtitle">Измерения: Курс, Студент, Год · Меры: количество, средний/мин/макс балл</p>
+
+<div class="olap-form">
+  <form action="/olap/query/" method="get">
+    <div class="form-group">
+      <label for="view">Вид отчёта</label>
+      <select name="view" id="view" required>
+        <option value="">— выбрать —</option>
+        <option value="rollup_course">Roll-up по курсу</option>
+        <option value="rollup_student">Roll-up по студенту</option>
+        <option value="rollup_year">Roll-up по году</option>
+        <option value="slice_course">Срез по курсу</option>
+        <option value="slice_student">Срез по студенту</option>
+        <option value="cube_course_student">Таблица Курс × Студент</option>
+      </select>
+    </div>
+    <div id="block-course" class="slice-block">
+      <div class="form-group">
+        <label for="courseId">Курс</label>
+        <select name="courseId" id="courseId">
+          <option value="">— выбрать —</option>
+          {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.course_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div id="block-student" class="slice-block">
+      <div class="form-group">
+        <label for="studentId">Студент</label>
+        <select name="studentId" id="studentId">
+          <option value="">— выбрать —</option>
+          {% for student in students %}
+          <option value="{{ student.id }}">{{ student.first_name }} {{ student.last_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn">Показать</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('view').addEventListener('change', function() {
+    var v = this.value;
+    document.getElementById('block-course').style.display = v === 'slice_course' ? 'block' : 'none';
+    document.getElementById('block-student').style.display = v === 'slice_student' ? 'block' : 'none';
+  });
+</script>
+
+{% endblock %}

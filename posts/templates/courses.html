@@ -1,0 +1,21 @@
+<!--Страница списка курсов. 
+Отображает данные из ORM — название курса, количество кредитов и описание.-->
+{% extends "base.html" %}
+{% block title %}Курсы{% endblock %}
+{% block content %}
+<h1>Курсы</h1>
+<p class="page-subtitle">Список всех курсов</p>
+{% for course in courses %}
+<div class="item">
+  <div style="display:flex; align-items:baseline; gap:0.75rem; flex-wrap:wrap;">
+    <span class="item-title">{{ course.course_name }}</span>
+    <span class="tag">{{ course.credits }} кредитов</span>
+  </div>
+  {% if course.description %}
+  <div class="item-sub" style="margin-top:0.3rem;">{{ course.description }}</div>
+  {% endif %}
+</div>
+{% empty %}
+<div class="empty">Курсы не найдены</div>
+{% endfor %}
+{% endblock %}

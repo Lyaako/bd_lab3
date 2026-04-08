@@ -1,0 +1,20 @@
+<!--Страница списка студентов. 
+Отображает данные из ORM — имя, email, дату рождения и дату зачисления.-->
+{% extends "base.html" %}
+{% block title %}Студенты{% endblock %}
+{% block content %}
+<h1>Студенты</h1>
+<p class="page-subtitle">Список всех студентов</p>
+{% for student in students %}
+<div class="item">
+  <div class="item-title">{{ student.first_name }} {{ student.last_name }}</div>
+  <div class="item-meta">
+    <span>✉️ {{ student.email }}</span>
+    {% if student.birth_date %}<span>🎂 {{ student.birth_date }}</span>{% endif %}
+    <span>📅 Зачислен: {{ student.enrollment_date }}</span>
+  </div>
+</div>
+{% empty %}
+<div class="empty">Студенты не найдены</div>
+{% endfor %}
+{% endblock %}

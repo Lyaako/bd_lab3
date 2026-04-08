@@ -1,0 +1,41 @@
+<!--Универсальная страница результата запроса. 
+У меня здесь: отображение SQL-кода запроса, динамическая таблица с заголовками колонок и строками данных,
+счётчик найденных записей и кнопка наза.-->
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+
+<a href="javascript:history.back()" class="back-link">← Назад</a>
+
+<h1>{{ title }}</h1>
+{% if rows %}<p class="result-meta">{{ rows|length }} записей</p>{% endif %}
+
+{% if sql_code %}
+<div style="margin: 1.5rem 0;">
+  <div style="font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.09em; color:var(--muted); margin-bottom:0.5rem;">SQL-запрос</div>
+  <pre style="background:var(--surface); color:var(--text); border:1px solid var(--border); padding:1.25rem 1.5rem; border-radius:var(--radius); font-family:'DM Mono', monospace; font-size:0.82rem; line-height:1.6; overflow-x:auto; white-space:pre-wrap;">{{ sql_code }}</pre>
+</div>
+{% endif %}
+
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        {% for val in row %}
+        <td>{% if val is not None %}{{ val }}{% else %}<span class="null-val">null</span>{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty">Записей не найдено</div>
+{% endif %}
+
+{% endblock %}

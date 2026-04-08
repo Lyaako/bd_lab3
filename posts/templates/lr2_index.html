@@ -1,0 +1,76 @@
+<!--Страница ЛР2. 
+Содержит ссылки на все запросы Заданий 1–10: SELECT, WHERE, ORDER BY, LIMIT,
+агрегаты, GROUP BY, JOIN, подзапросы, EXISTS, VIEW.-->
+{% extends "base.html" %}
+{% block title %}ЛР 2{% endblock %}
+{% block content %}
+
+<h1>ЛР 2</h1>
+<p class="page-subtitle">Выборка и обработка данных. Сложные запросы и представления</p>
+
+<h2>Задание 1 — Простые запросы SELECT</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_all_students&title=Все строки таблицы students">Все строки таблицы students</a></li>
+  <li><a href="/query/?id=lr2_columns_aliases&title=Выбор конкретных столбцов с алиасами">Выбор конкретных столбцов с алиасами</a></li>
+</ul>
+
+<h2>Задание 2 — Условия WHERE</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_where_name&title=Поиск студента по имени">Поиск студента по имени (first_name = 'Иван')</a></li>
+  <li><a href="/query/?id=lr2_where_enrollment&title=Студенты зачисленные после даты">Студенты, зачисленные после определённой даты</a></li>
+  <li><a href="/query/?id=lr2_where_between&title=BETWEEN — год рождения 2000–2001">BETWEEN: студенты, родившиеся в диапазоне</a></li>
+  <li><a href="/query/?id=lr2_where_in&title=IN — поиск по именам">IN: студенты с определёнными именами</a></li>
+  <li><a href="/query/?id=lr2_where_like&title=LIKE — имена начинаются с И">LIKE: имена начинаются с «И»</a></li>
+</ul>
+
+<h2>Задание 3 — Сортировка ORDER BY</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_order_lastname&title=ORDER BY last_name ASC">Сортировка по фамилии (ASC)</a></li>
+  <li><a href="/query/?id=lr2_order_enrollment_desc&title=ORDER BY enrollment_date DESC">Сортировка по дате зачисления (DESC)</a></li>
+</ul>
+
+<h2>Задание 4 — LIMIT и OFFSET</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_limit&title=LIMIT 2 — первые 2 студента">LIMIT: первые 2 студента</a></li>
+  <li><a href="/query/?id=lr2_offset&title=OFFSET 2 — пропустить первых 2">OFFSET: пропустить первых 2</a></li>
+</ul>
+
+<h2>Задание 5 — Агрегатные функции</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_count&title=COUNT(*) — всего студентов">COUNT: подсчёт всех студентов</a></li>
+  <li><a href="/query/?id=lr2_avg_grade&title=AVG(grade) — средний балл">AVG: средний балл</a></li>
+  <li><a href="/query/?id=lr2_min_max_grade&title=MIN и MAX балл">MIN и MAX балл</a></li>
+</ul>
+
+<h2>Задание 6 — GROUP BY и HAVING</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_group_by&title=GROUP BY — студентов на каждом курсе">GROUP BY: количество студентов на каждом курсе</a></li>
+  <li><a href="/query/?id=lr2_having&title=HAVING — курсы с более чем одним студентом">HAVING: курсы с более чем одним студентом</a></li>
+</ul>
+
+<h2>Задание 7 — JOIN и подзапросы</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr2_inner_join&title=INNER JOIN — студенты и курсы">INNER JOIN: студенты и их курсы</a></li>
+  <li><a href="/query/?id=lr2_left_join&title=LEFT JOIN — все студенты включая без курсов">LEFT JOIN: все студенты, включая без курсов</a></li>
+  <li><a href="/query/?id=lr2_subquery&title=Подзапрос — студенты на курсе Базы данных">Подзапрос: студенты на курсе «Базы данных»</a></li>
+</ul>
+
+<h2>Задание 8 — Сложные запросы с множественными JOIN</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr3_complex_join&title=Студенты, курсы и преподаватели">Студенты, курсы и преподаватели (три таблицы + LEFT JOIN)</a></li>
+</ul>
+
+<h2>Задание 9 — Подзапросы</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr3_scalar_subquery&title=Скалярный подзапрос — средний балл каждого студента">Скалярный подзапрос: средний балл каждого студента</a></li>
+  <li><a href="/query/?id=lr3_subquery_having&title=Подзапрос WHERE — студенты выше среднего балла">Подзапрос WHERE: студенты выше среднего балла</a></li>
+  <li><a href="/query/?id=lr3_exists&title=EXISTS — студенты записанные хотя бы на один курс">EXISTS: студенты, записанные хотя бы на один курс</a></li>
+</ul>
+
+<h2>Задание 10 — Представления VIEW</h2>
+<ul class="query-list">
+  <li><a href="/query/?id=lr3_view_courses&title=Представление — список студентов с курсами">Представление: список студентов с курсами</a></li>
+  <li><a href="/query/?id=lr3_view_statistics&title=Представление — статистика по студентам">Представление: статистика по студентам</a></li>
+</ul>
+
+{% endblock %}
